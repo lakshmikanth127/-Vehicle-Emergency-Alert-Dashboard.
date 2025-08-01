@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Alert System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4">🚨 Vehicle Emergency Alert Dashboard</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="speed" class="form-label">Speed (km/h)</label>
+                <input type="number" class="form-control" name="speed" required>
+            </div>
+            <div class="mb-3">
+                <label for="brake_force" class="form-label">Brake Force (%)</label>
+                <input type="number" class="form-control" name="brake_force" required>
+            </div>
+            <button type="submit" class="btn btn-danger">Check Emergency</button>
+        </form>
+
+        {% if alert %}
+        <div class="mt-4">
+            <div class="alert {% if alert.status == 'Emergency' %}alert-danger{% else %}alert-success{% endif %}" role="alert">
+                <strong>Status:</strong> {{ alert.status }}<br>
+                <strong>Message:</strong> {{ alert.message }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
